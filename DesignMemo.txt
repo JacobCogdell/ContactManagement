@@ -1,0 +1,22 @@
+#Why is a hash table the right structure for fast lookups?
+#How did you handle collisions?
+#When might an engineer choose a hash table over a list or tree?
+
+#A hash table uses a function to consistently calculate an index value.  The logic of the function insures that when you input the same value, 
+#you get the same (predictable) outcome.  If you think about the processing that must be done to search for a value in a list, you must touch 
+#either every element or at least every element until you have found what you are looking for.  For very large data sets, this gets very 
+#expensive.  By using a function that takes the key and having that map to a given index, you reduce that to a much smaller number in an average
+#data set (from the total number of entries to the total number of collisions).  I used a very simple hash function in this case that could 
+#result in a sizeable number of collisions, but additional complexity could help that if the data needed it.  
+
+#I handled collisions by having the value part of the key/value pair support a linked list.  That way when the hash fundex determines the hash 
+#index, it could support multiple nodes being at that index.  Then when searching or printing you just have to traverse all of the nodes 
+#in the chain.
+
+#An engineer might choose a hash table or a dictionary any time they need to go quickly from a key to its associated value.  It works well 
+#for contacts but can be extended to any type of lookup behavior.  It is also an easy way to deal with the case where the key / index is a 
+#text string and not an integer.  With a tree for example, if the value you are looking for is in a leaf node, you have to fully traverse the
+#tree to get there.  With a list, you may have to touch every element to get to the desired result.  With a hash table, you can limit that to 
+#touching only the elements with collisions.
+
+pass
